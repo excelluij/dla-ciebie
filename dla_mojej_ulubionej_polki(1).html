@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla mojej ulubionej Polki ❤️</title>
+<style>
+  :root{
+    --bg:#07120f;
+    --panel:rgba(16,34,29,.78);
+    --panel2:rgba(25,49,42,.72);
+    --mint:#b8f5dc;
+    --green:#70d6a5;
+    --pink:#ff9fc7;
+    --white:#f4fff9;
+    --muted:#b8cfc6;
+    --line:rgba(184,245,220,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--white);
+    background:
+      radial-gradient(circle at 15% 15%,rgba(112,214,165,.13),transparent 28%),
+      radial-gradient(circle at 85% 25%,rgba(255,159,199,.11),transparent 25%),
+      linear-gradient(145deg,#050b09,#0b1914 55%,#07100d);
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;opacity:.13;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:42px 42px;
+    mask-image:linear-gradient(to bottom,black,transparent 80%);
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.18;pointer-events:none}
+  .blob.a{width:260px;height:260px;background:var(--green);top:-80px;left:-80px}
+  .blob.b{width:300px;height:300px;background:var(--pink);right:-120px;top:35%}
+  .wrap{width:min(940px,92%);margin:auto}
+  .screen{
+    min-height:100vh;display:grid;place-items:center;padding:50px 0;
+  }
+  .hero{text-align:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    color:var(--mint);background:rgba(255,255,255,.035);
+    font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  }
+  h1{
+    font-size:clamp(2.8rem,8vw,6.8rem);
+    line-height:.92;margin:24px 0 18px;
+    letter-spacing:-.06em;
+  }
+  h1 span{color:var(--pink)}
+  .subtitle{max-width:620px;margin:auto;color:var(--muted);font-size:1.08rem;line-height:1.7}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:0;border-radius:16px;padding:14px 22px;margin-top:28px;
+    color:#06110c;background:var(--mint);font-weight:800;cursor:pointer;
+    box-shadow:0 12px 40px rgba(112,214,165,.18);
+    transition:.25s transform,.25s box-shadow;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(112,214,165,.28)}
+  .micro{
+    position:absolute;inset:auto 0 -110px;display:flex;justify-content:center;gap:10px;opacity:.55;
+  }
+  .cell{
+    width:14px;height:14px;border:1px solid var(--mint);border-radius:50%;
+    animation:float 3s ease-in-out infinite;
+  }
+  .cell:nth-child(2){transform:scale(.6);animation-delay:.5s}
+  .cell:nth-child(3){transform:scale(1.3);animation-delay:1s}
+  @keyframes float{50%{transform:translateY(-12px)}}
+  section{padding:90px 0}
+  .card{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:30px;padding:clamp(24px,5vw,52px);
+    backdrop-filter:blur(16px);box-shadow:0 25px 80px rgba(0,0,0,.25);
+  }
+  .eyebrow{color:var(--green);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.02;margin:12px 0 20px;letter-spacing:-.04em}
+  p{color:var(--muted);line-height:1.8;font-size:1.05rem}
+  .scratch-wrap{display:grid;place-items:center}
+  .scratch{
+    width:min(520px,100%);height:270px;border-radius:28px;
+    position:relative;overflow:hidden;cursor:crosshair;
+    border:1px solid rgba(255,255,255,.15);
+    background:
+      radial-gradient(circle at 30% 30%,rgba(255,159,199,.25),transparent 25%),
+      radial-gradient(circle at 70% 70%,rgba(112,214,165,.25),transparent 25%),
+      #172c25;
+  }
+  .scratch .under{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;
+  }
+  .under strong{font-size:clamp(1.7rem,5vw,3rem);color:var(--pink)}
+  .under small{display:block;margin-top:12px;color:var(--muted)}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hint{text-align:center;color:var(--muted);margin-top:15px;font-size:.9rem}
+  .hidden{display:none!important}
+  .timeline{display:grid;gap:16px;margin-top:30px}
+  .item{
+    display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:start;
+    padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)
+  }
+  .icon{
+    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+    background:rgba(112,214,165,.1);border:1px solid var(--line);font-size:1.35rem
+  }
+  .item h3{margin:2px 0 6px;font-size:1.05rem}
+  .item p{margin:0;font-size:.96rem}
+  .quote{
+    font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.35;
+    color:var(--white);font-weight:650;letter-spacing:-.02em;
+  }
+  .quote em{color:var(--pink);font-style:normal}
+  .final{
+    text-align:center;
+    background:
+      radial-gradient(circle at 50% 0,rgba(255,159,199,.16),transparent 45%),
+      var(--panel);
+  }
+  .heart{
+    font-size:4rem;display:inline-block;
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat{50%{transform:scale(1.12)}}
+  .tiny{font-size:.82rem!important;color:#89a79b!important}
+  .personal-signature{
+    margin:32px auto 22px;
+    padding:24px 20px;
+    max-width:680px;
+    border:1px solid rgba(255,159,199,.18);
+    border-radius:22px;
+    background:rgba(255,159,199,.035);
+    opacity:0;
+    transform:translateY(18px);
+    transition:1s ease;
+  }
+  .personal-signature.show{opacity:1;transform:translateY(0)}
+  .signature-main{
+    margin:18px 0 0;
+    color:var(--pink);
+    font-weight:800;
+    font-size:clamp(1.15rem,3vw,1.5rem);
+    line-height:1.45;
+  }
+  .reveal{
+    opacity:0;transform:translateY(25px);
+    transition:.8s ease;
+  }
+  .reveal.show{opacity:1;transform:none}
+  .footer{padding:30px 0 70px;text-align:center;color:#759187;font-size:.8rem}
+  @media(max-width:600px){
+    .screen{padding:35px 0}
+    section{padding:60px 0}
+    .item{grid-template-columns:44px 1fr}
+    .icon{width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+
+<header class="screen">
+  <div class="wrap hero">
+    <div class="badge">🧬 mały eksperyment • 01</div>
+    <h1>Mam dla Ciebie<br><span>małą niespodziankę.</span></h1>
+    <p class="subtitle">
+      Nie jest to zwykła strona. Jest trochę biologii, trochę magii
+      i zdecydowanie za dużo myślenia o jednej konkretnej osobie. 👀
+    </p>
+    <button class="btn" onclick="document.getElementById('scratchSection').scrollIntoView()">Wejdź dalej ✨</button>
+    <div class="micro"><i class="cell"></i><i class="cell"></i><i class="cell"></i></div>
+  </div>
+</header>
+
+<main>
+<section id="scratchSection">
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="eyebrow">interaktywny test • 02</div>
+      <h2>ZDRAP MNIE 👀</h2>
+      <p>Podobno ciekawość jest zdrowa. W pielęgniarstwie chyba też się przydaje. 😌</p>
+      <div class="scratch-wrap">
+        <div class="scratch" id="scratch">
+          <div class="under">
+            <div>
+              <strong>Wszystkiego najlepszego,<br>moja ulubiona Polko! ❤️</strong>
+              <small>Teraz już oficjalnie możesz zobaczyć, co ukrywałem.</small>
+            </div>
+          </div>
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+      <div class="hint">Przeciągnij palcem lub myszką po powierzchni.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="eyebrow">małe wyjaśnienie • 03</div>
+      <h2>Dlaczego to zrobiłem?</h2>
+      <p>
+        Wiem, że Twoje urodziny były już jakiś czas temu. Dokładnie dzień
+        przed tym, jak się poznaliśmy. I właśnie dlatego nie chciałem
+        przejść obok nich obojętnie.
+      </p>
+      <p>
+        Nie znałem Cię jeszcze wtedy, nie wiedziałem nawet, że następnego
+        dnia pojawi się w moim życiu ktoś taki jak Ty. A jednak pomyślałem,
+        że nie zamierzam odpuścić sobie okazji, żeby dać Ci prezent.
+      </p>
+      <p class="quote">
+        Chciałbym kiedyś dać Ci go <em>osobiście</em>...
+        ale nie myśl, że przez internet nie potrafię robić magii. ✨
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="eyebrow">dziękuję • 04</div>
+      <h2>Za co Ci dziękuję?</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="icon">🫀</div>
+          <div>
+            <h3>Za to, że Cię poznałem</h3>
+            <p>Naprawdę bardzo się cieszę, że nasze drogi się przecięły.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">🧬</div>
+          <div>
+            <h3>Za wszystkie rozmowy</h3>
+            <p>Za te normalne, te głupie, te śmieszne i te, po których nagle robi się trochę cieplej.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">🩺</div>
+          <div>
+            <h3>Za to, że pozwalasz mi Cię poznawać</h3>
+            <p>Za małe rzeczy, które mi opowiadasz i za to, że mogę być częścią Twojego dnia.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">😂</div>
+          <div>
+            <h3>Za nasze „gonorrea” momenty</h3>
+            <p>Bo nie wiem, jak to się stało, ale chyba to już oficjalnie jest część naszej historii XDDD</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="eyebrow">następny rozdział • 05</div>
+      <h2>Chcę Cię poznać jeszcze bardziej.</h2>
+      <p class="quote">
+        Twoje małe dziwactwa. To, co kochasz. To, czego nie znosisz.
+        Twoje marzenia, historie, ulubione rzeczy i wszystkie te drobiazgi,
+        którymi zechcesz się ze mną podzielić.
+      </p>
+      <p>
+        Nie wiem jeszcze, dokąd dokładnie nas to zaprowadzi.
+        I chyba właśnie to jest w tym wszystkim najciekawsze.
+      </p>
+      <p>
+        Po prostu chcę dalej Cię poznawać. ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card final reveal">
+      <div class="heart">❤️</div>
+      <h2>Jeszcze jedno...</h2>
+      <p>
+        Wiem, że spóźniłem się z prezentem. Ale mam nadzieję,
+        że wybaczysz mi to małe opóźnienie.
+      </p>
+      <p>
+        Bo jeśli kiedyś będę mógł dać Ci ten prezent osobiście,
+        to zdecydowanie wybiorę tę wersję.
+      </p>
+      <p class="quote">
+        Do tego czasu... <em>niech internet zrobi trochę magii za mnie.</em> ✨
+      </p>
+
+      <div class="personal-signature" id="personalSignature">
+        <p class="tiny">PS. Tak, zrobiłem całą tę stronę sam. 😌</p>
+        <p class="quote">
+          Chyba jednak trochę umiem robić magię przez internet. ✨
+        </p>
+        <p class="signature-main">
+          A tak przy okazji… zrobiłem całą tę stronę specjalnie dla Ciebie. ❤️
+        </p>
+      </div>
+
+      <p style="color:var(--pink);font-weight:800;font-size:1.2rem">
+        Wszystkiego najlepszego, moja ulubiona Polko. 🥺❤️
+      </p>
+      <p class="tiny">Od Twojego Gonorrea 😌</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="footer">Zrobione specjalnie dla mojej ulubionej Polki❤️ 🇵🇱</div>
+
+<script>
+  // Scratch-card
+  const canvas = document.getElementById('canvas');
+  const box = document.getElementById('scratch');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas(){
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = box.clientWidth * dpr;
+    canvas.height = box.clientHeight * dpr;
+    canvas.style.width = box.clientWidth + 'px';
+    canvas.style.height = box.clientHeight + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle = '#8b9690';
+    ctx.fillRect(0,0,box.clientWidth,box.clientHeight);
+
+    ctx.fillStyle='rgba(255,255,255,.12)';
+    for(let x=0;x<box.clientWidth;x+=24){
+      for(let y=0;y<box.clientHeight;y+=24){
+        ctx.beginPath(); ctx.arc(x,y,1.3,0,Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.fillStyle='#d8dedb';
+    ctx.font='800 20px Inter, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('✨ ZDRAP MNIE ✨',box.clientWidth/2,box.clientHeight/2);
+  }
+  resizeCanvas();
+  window.addEventListener('resize',resizeCanvas);
+
+  let drawing=false;
+  function scratch(e){
+    if(!drawing) return;
+    const rect=canvas.getBoundingClientRect();
+    const p=e.touches ? e.touches[0] : e;
+    const x=p.clientX-rect.left, y=p.clientY-rect.top;
+    ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath(); ctx.arc(x,y,25,0,Math.PI*2); ctx.fill();
+  }
+  canvas.addEventListener('mousedown',()=>drawing=true);
+  window.addEventListener('mouseup',()=>drawing=false);
+  canvas.addEventListener('mousemove',scratch);
+  canvas.addEventListener('touchstart',e=>{drawing=true;scratch(e)},{passive:true});
+  canvas.addEventListener('touchend',()=>drawing=false);
+  canvas.addEventListener('touchmove',scratch,{passive:true});
+
+  // Reveal animations
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  const personalSignature = document.getElementById('personalSignature');
+  if (personalSignature) {
+    const signatureObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          setTimeout(()=>personalSignature.classList.add('show'), 500);
+          signatureObserver.disconnect();
+        }
+      });
+    }, {threshold:.35});
+    signatureObserver.observe(personalSignature);
+  }
+</script>
+</body>
+</html>
